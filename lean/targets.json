@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190012-0A59-TriangleFreeGraphsWithNearMaximumPairedCoalitionNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Characterize all finite simple undirected triangle-free graphs $G$ of order $n$ whose paired coalition number satisfies $\\operatorname{PC}(G)=n-2$.\n\nProve that these are exactly the edgeless graph of order two and the triangle-free graphs of order at least four satisfying at least one of the following conditions.\n\n1. Three vertices $a,b,c$ induce a single edge $ab$, and every vertex outside $\\{a,b,c\\}$ is adjacent to $c$.\n2. Three vertices $a,b,c$ induce the path $a-b-c$. Every vertex outside $\\{a,b,c\\}$ is adjacent to at least one of $a$ and $c$, and some vertex outside that set is adjacent to exactly one of them.\n3. The graph has a bipartition with sides $A$ and $B$. Each side contains a vertex adjacent to every vertex on the opposite side, and at least one pair across the sides is nonadjacent. All missing edges across the sides have their endpoint in $A$ among two distinct vertices $a_1,a_2$, and no vertex in $B$ is nonadjacent to both $a_1$ and $a_2$. In addition, at least one of the following holds. The side $A$ has exactly two vertices, the side $B$ has at least two vertices adjacent to every vertex of $A$, or some vertex of $A$ has exactly one nonneighbor in $B$.",
+          "title": "Paired coalition numbers two below the order of triangle-free graphs",
+          "value": "A structural classification of all finite triangle-free graphs whose paired coalition number is two less than the number of vertices."
+        },
+        "zh": {
+          "statement": "刻画所有满足 $\\operatorname{PC}(G)=n-2$ 的有限简单无向无三角形图 $G$，其中 $n$ 是顶点数，$\\operatorname{PC}(G)$ 是配对联盟数。\n\n证明所求图恰为二阶无边图，以及满足下列至少一项条件、顶点数至少为四的无三角形图。\n\n1. 三个顶点 $a,b,c$ 的诱导子图仅有边 $ab$，且 $\\{a,b,c\\}$ 外的每个顶点都与 $c$ 相邻。\n2. 三个顶点 $a,b,c$ 诱导路径 $a-b-c$。$\\{a,b,c\\}$ 外的每个顶点都与 $a$ 或 $c$ 相邻，且其中至少有一个顶点只与二者之一相邻。\n3. 图有一个二部划分，两侧为 $A$ 和 $B$。每侧至少有一个顶点与另一侧所有顶点相邻，且至少有一对跨侧顶点互不相邻。所有缺失的跨侧边在 $A$ 中的端点都属于同一对不同顶点 $a_1,a_2$，并且 $B$ 中每个顶点都与这两个顶点中的至少一个相邻。此外，以下三项至少成立一项。$A$ 恰有两个顶点。$B$ 至少有两个顶点各自与 $A$ 的所有顶点相邻。$A$ 中某个顶点在 $B$ 中恰有一个不相邻的顶点。",
+          "title": "配对联盟数比顶点数恰少二的无三角形图",
+          "value": "对配对联盟数比顶点数恰少二的所有有限无三角形图给出结构刻画。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Samadzadeh",
+          "Doost Ali Mojdeh",
+          "Reza Nadimi"
+        ],
+        "locator": "Section Six, page twenty, Problem Three",
+        "path": "README.md",
+        "prior_credit": "Samadzadeh, Mojdeh, and Nadimi posed the classification question and defined paired coalition partitions. The specific structural criterion is supplied for this formalization.",
+        "revision": "462ba4d730f9ea059895d0262e41ec18610e6822",
+        "sha256": "f3248d66ebb368c945907a8a9d398cb318963071fe0f8477a5b58152d7704fdc"
+      },
+      "state": "preparing",
+      "target_digest": "39a2f44036daaa24275a3cdf9eec3d1a7503dc7a863a543315d611e05d2f89bf"
+    }
+  }
 }
