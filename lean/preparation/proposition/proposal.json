@@ -1,0 +1,143 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple, and undirected. Triangle-free means that no three vertices induce a triangle.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ u v w, G.Adj u v → G.Adj v w → ¬ G.Adj w u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ is paired dominating if every vertex is in $S$ or adjacent to a vertex in $S$, and the induced graph $G[S]$ has a perfect matching.",
+      "id": "paired-domination",
+      "lean_fragment": "    let pairedDominating : Set (Fin n) → Prop := fun S =>\n      (∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w) ∧\n      (∃ M : G.Subgraph, M.verts = S ∧ M.IsMatching)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two disjoint vertex sets form a paired coalition if neither is paired dominating and their union is paired dominating.",
+      "id": "paired-coalition",
+      "lean_fragment": "      (∀ A ∈ parts, ¬ pairedDominating A ∧\n        ∃ B ∈ parts, B ≠ A ∧ Disjoint A B ∧\n          ¬ pairedDominating B ∧ pairedDominating (A ∪ B))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A paired coalition partition is a partition into nonempty parts such that every part forms a paired coalition with a distinct part of the same partition.",
+      "id": "partition",
+      "lean_fragment": "    let pairedCoalitionPartition : Finset (Set (Fin n)) → Prop := fun parts =>\n      (∀ A ∈ parts, A.Nonempty) ∧\n      (parts : Set (Set (Fin n))).PairwiseDisjoint id ∧\n      (∀ v, ∃ A ∈ parts, v ∈ A) ∧\n      (∀ A ∈ parts, ¬ pairedDominating A ∧\n        ∃ B ∈ parts, B ≠ A ∧ Disjoint A B ∧\n          ¬ pairedDominating B ∧ pairedDominating (A ∪ B))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paired coalition number $\\operatorname{PC}(G)$ is the maximum number of parts of such a partition, with value zero if no such partition exists.",
+      "id": "maximum-part-count",
+      "lean_fragment": "    let pc : ℕ := sSup {k : ℕ |\n      ∃ parts : Finset (Set (Fin n)), pairedCoalitionPartition parts ∧ parts.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality $\\operatorname{PC}(G)=n-2$ is understood as $\\operatorname{PC}(G)+2=n$.",
+      "id": "exact-value",
+      "lean_fragment": "    (pc + 2 = n) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that these are exactly the edgeless graph of order two and the triangle-free graphs of order at least four satisfying at least one of the following conditions.",
+      "id": "classification-and-orders",
+      "lean_fragment": "    (pc + 2 = n) ↔\n      (n = 2 ∧ ∀ u v, ¬ G.Adj u v) ∨\n      (4 ≤ n ∧ (edgeAndIsolatedVertex ∨ pathOnThreeVertices ∨ bipartiteWithMissingEdges))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Three vertices $a,b,c$ induce a single edge $ab$, and every vertex outside $\\{a,b,c\\}$ is adjacent to $c$.",
+      "id": "single-edge-triple",
+      "lean_fragment": "    let outside : Fin n → Fin n → Fin n → Fin n → Prop := fun a b c v =>\n      v ≠ a ∧ v ≠ b ∧ v ≠ c\n    let edgeAndIsolatedVertex : Prop :=\n      ∃ a b c : Fin n,\n        a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ G.Adj a b ∧ ¬ G.Adj a c ∧ ¬ G.Adj b c ∧\n        (∀ v, outside a b c v → G.Adj v c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Three vertices $a,b,c$ induce the path $a-b-c$. Every vertex outside $\\{a,b,c\\}$ is adjacent to at least one of $a$ and $c$, and some vertex outside that set is adjacent to exactly one of them.",
+      "id": "path-triple",
+      "lean_fragment": "    let pathOnThreeVertices : Prop :=\n      ∃ a b c : Fin n,\n        a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ G.Adj a b ∧ G.Adj b c ∧ ¬ G.Adj a c ∧\n        (∀ v, outside a b c v → G.Adj v a ∨ G.Adj v c) ∧\n        (∃ v, outside a b c v ∧ (¬ G.Adj v a ∨ ¬ G.Adj v c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph has a bipartition with sides $A$ and $B$. Each side contains a vertex adjacent to every vertex on the opposite side, and at least one pair across the sides is nonadjacent.",
+      "id": "bipartition-and-cross-vertices",
+      "lean_fragment": "    let bipartiteWithMissingEdges : Prop :=\n      ∃ (left : Set (Fin n)) (a₁ a₂ : Fin n),\n        let missing : Fin n → Fin n → Prop := fun u v =>\n          u ∈ left ∧ v ∉ left ∧ ¬ G.Adj u v\n        a₁ ∈ left ∧ a₂ ∈ left ∧ a₁ ≠ a₂ ∧\n        (∀ u v, G.Adj u v → (u ∈ left ↔ v ∉ left)) ∧\n        (∃ u, u ∈ left ∧ ∀ v, ¬ missing u v) ∧\n        (∃ v, v ∉ left ∧ ∀ u, ¬ missing u v) ∧\n        (∃ u v, missing u v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All missing edges across the sides have their endpoint in $A$ among two distinct vertices $a_1,a_2$, and no vertex in $B$ is nonadjacent to both $a_1$ and $a_2$.",
+      "id": "bipartite-missing-edge-support",
+      "lean_fragment": "    let bipartiteWithMissingEdges : Prop :=\n      ∃ (left : Set (Fin n)) (a₁ a₂ : Fin n),\n        let missing : Fin n → Fin n → Prop := fun u v =>\n          u ∈ left ∧ v ∉ left ∧ ¬ G.Adj u v\n        a₁ ∈ left ∧ a₂ ∈ left ∧ a₁ ≠ a₂ ∧\n        (∀ u v, G.Adj u v → (u ∈ left ↔ v ∉ left)) ∧\n        (∃ u, u ∈ left ∧ ∀ v, ¬ missing u v) ∧\n        (∃ v, v ∉ left ∧ ∀ u, ¬ missing u v) ∧\n        (∃ u v, missing u v) ∧\n        (∀ u v, missing u v → u = a₁ ∨ u = a₂) ∧\n        (∀ v, ¬ (missing a₁ v ∧ missing a₂ v)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In addition, at least one of the following holds. The side $A$ has exactly two vertices, the side $B$ has at least two vertices adjacent to every vertex of $A$, or some vertex of $A$ has exactly one nonneighbor in $B$.",
+      "id": "bipartite-alternatives",
+      "lean_fragment": "        a₁ ∈ left ∧ a₂ ∈ left ∧ a₁ ≠ a₂ ∧\n        (∀ u v, G.Adj u v → (u ∈ left ↔ v ∉ left)) ∧\n        (∃ u, u ∈ left ∧ ∀ v, ¬ missing u v) ∧\n        (∃ v, v ∉ left ∧ ∀ u, ¬ missing u v) ∧\n        (∃ u v, missing u v) ∧\n        (∀ u v, missing u v → u = a₁ ∨ u = a₂) ∧\n        (∀ v, ¬ (missing a₁ v ∧ missing a₂ v)) ∧\n        ((∀ u, u ∈ left → u = a₁ ∨ u = a₂) ∨\n          (∃ v w, v ∉ left ∧ w ∉ left ∧ v ≠ w ∧\n            (∀ u, ¬ missing u v) ∧ (∀ u, ¬ missing u w)) ∨\n          (∃ u v, missing u v ∧ ∀ w, missing u w → w = v))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-462ba4d730f9ea059895d0262e41ec18610e6822",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states a two-way classification by order and adjacency structure, including the edgeless graph of order two and three structural alternatives for larger graphs.",
+      "credit": "Mohammad Reza Samadzadeh, Doost Ali Mojdeh and Reza Nadimi posed the question and introduced the definitions used here. The structural criterion was supplied for this formalization.",
+      "motivation": "The paper asks for a structural characterization of finite triangle-free graphs whose paired coalition number is exactly two below their order.",
+      "statement": "Characterize all finite simple undirected triangle-free graphs $G$ of order $n$ whose paired coalition number satisfies $\\operatorname{PC}(G)=n-2$.\n\nProve that these are exactly the edgeless graph of order two and the triangle-free graphs of order at least four satisfying at least one of the following conditions.\n\n1. Three vertices $a,b,c$ induce a single edge $ab$, and every vertex outside $\\{a,b,c\\}$ is adjacent to $c$.\n2. Three vertices $a,b,c$ induce the path $a-b-c$. Every vertex outside $\\{a,b,c\\}$ is adjacent to at least one of $a$ and $c$, and some vertex outside that set is adjacent to exactly one of them.\n3. The graph has a bipartition with sides $A$ and $B$. Each side contains a vertex adjacent to every vertex on the opposite side, and at least one pair across the sides is nonadjacent. All missing edges across the sides have their endpoint in $A$ among two distinct vertices $a_1,a_2$, and no vertex in $B$ is nonadjacent to both $a_1$ and $a_2$. In addition, at least one of the following holds. The side $A$ has exactly two vertices, the side $B$ has at least two vertices adjacent to every vertex of $A$, or some vertex of $A$ has exactly one nonneighbor in $B$.",
+      "title": "Paired coalition numbers two below the order of triangle-free graphs"
+    },
+    "zh": {
+      "contribution": "形式化将二阶无边图及较大阶数时的三种邻接结构写成双向刻画，并明确自然数中的差二条件。",
+      "credit": "Mohammad Reza Samadzadeh、Doost Ali Mojdeh 和 Reza Nadimi 提出了原问题，并给出了相关定义。具体结构判据由本次形式化提供。",
+      "motivation": "论文要求刻画配对联盟数比顶点数恰少二的所有有限无三角形图。",
+      "statement": "刻画所有满足 $\\operatorname{PC}(G)=n-2$ 的有限简单无向无三角形图 $G$，其中 $n$ 是顶点数，$\\operatorname{PC}(G)$ 是配对联盟数。\n\n证明所求图恰为二阶无边图，以及满足下列至少一项条件、顶点数至少为四的无三角形图。\n\n1. 三个顶点 $a,b,c$ 的诱导子图仅有边 $ab$，且 $\\{a,b,c\\}$ 外的每个顶点都与 $c$ 相邻。\n2. 三个顶点 $a,b,c$ 诱导路径 $a-b-c$。$\\{a,b,c\\}$ 外的每个顶点都与 $a$ 或 $c$ 相邻，且其中至少有一个顶点只与二者之一相邻。\n3. 图有一个二部划分，两侧为 $A$ 和 $B$。每侧至少有一个顶点与另一侧所有顶点相邻，且至少有一对跨侧顶点互不相邻。所有缺失的跨侧边在 $A$ 中的端点都属于同一对不同顶点 $a_1,a_2$，并且 $B$ 中每个顶点都与这两个顶点中的至少一个相邻。此外，以下三项至少成立一项。$A$ 恰有两个顶点。$B$ 至少有两个顶点各自与 $A$ 的所有顶点相邻。$A$ 中某个顶点在 $B$ 中恰有一个不相邻的顶点。",
+      "title": "配对联盟数比顶点数恰少二的无三角形图"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190012-0A59-TriangleFreeGraphsWithNearMaximumPairedCoalitionNumber",
+  "review_scope": {
+    "boundary_cases": "Orders zero and one cannot satisfy the exact additive equation. At order two exactly the edgeless graph qualifies. At order three a one-part coalition partition is impossible.",
+    "correspondence": {
+      "conclusion": "The exact numeric equality holds if and only if the graph is edgeless of order two or meets at least one of the three adjacency criteria at order at least four.",
+      "correspondence": "The left side is the class requested by the paper and both directions compare it with the explicit description in the frozen manuscript. A matching subgraph on the selected set realizes a perfect matching of its induced graph.",
+      "definitions": "Section One specifies the graph convention, triangle exclusion, paired domination, coalitions, coalition partitions, their maximum order and the zero convention.",
+      "hypotheses": "Finite simple undirected graphs are represented by simple graphs on the finite vertex type of the given order. The universal adjacency implication gives triangle exclusion.",
+      "reviewer": "site-review-pirkNtfzfGawFyKQhDct7AgSS4PHvnP9Nqj-9lo69Go",
+      "scope": "The question applies to all finite triangle-free graphs. The three structural alternatives specify the proposed answer, and the paper supplies the question and definitions.",
+      "source_statement": "Problem Three on page twenty of the fourth arXiv version asks to characterize all triangle-free graphs whose paired coalition number is exactly two less than their order."
+    },
+    "dependencies": "The target imports Mathlib and supplies the graph predicates, supremum definition and structural tests locally. The fixed perfect-binary-tree refutation addresses Conjecture One in Section Four.",
+    "domains": "Every natural order and every simple graph of that order are quantified. Finite relabelling preserves graph properties, and the partitions are finite sets of vertex subsets.",
+    "nonvacuity": "The edgeless graph on two vertices, a four-vertex path, a five-vertex path and the complete bipartite graph on three vertices per side with two independent edges removed witness cases of the classification.",
+    "preparer": "site-publication-462ba4d730f9ea059895d0262e41ec18610e6822",
+    "reviewer": "site-review-pirkNtfzfGawFyKQhDct7AgSS4PHvnP9Nqj-9lo69Go",
+    "source_sha256": "f3248d66ebb368c945907a8a9d398cb318963071fe0f8477a5b58152d7704fdc",
+    "target_digest": "39a2f44036daaa24275a3cdf9eec3d1a7503dc7a863a543315d611e05d2f89bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Samadzadeh",
+      "Doost Ali Mojdeh",
+      "Reza Nadimi"
+    ],
+    "locator": "Section Six, page twenty, Problem Three",
+    "path": "README.md",
+    "prior_credit": "Samadzadeh, Mojdeh, and Nadimi posed the classification question and defined paired coalition partitions. The specific structural criterion is supplied for this formalization.",
+    "revision": "462ba4d730f9ea059895d0262e41ec18610e6822",
+    "sha256": "f3248d66ebb368c945907a8a9d398cb318963071fe0f8477a5b58152d7704fdc"
+  },
+  "source_digest": "f3248d66ebb368c945907a8a9d398cb318963071fe0f8477a5b58152d7704fdc",
+  "sources": {
+    "README.md": {
+      "sha256": "f3248d66ebb368c945907a8a9d398cb318963071fe0f8477a5b58152d7704fdc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ u v w, G.Adj u v → G.Adj v w → ¬ G.Adj w u) →\n    let pairedDominating : Set (Fin n) → Prop := fun S =>\n      (∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w) ∧\n      (∃ M : G.Subgraph, M.verts = S ∧ M.IsMatching)\n    let pairedCoalitionPartition : Finset (Set (Fin n)) → Prop := fun parts =>\n      (∀ A ∈ parts, A.Nonempty) ∧\n      (parts : Set (Set (Fin n))).PairwiseDisjoint id ∧\n      (∀ v, ∃ A ∈ parts, v ∈ A) ∧\n      (∀ A ∈ parts, ¬ pairedDominating A ∧\n        ∃ B ∈ parts, B ≠ A ∧ Disjoint A B ∧\n          ¬ pairedDominating B ∧ pairedDominating (A ∪ B))\n    let pc : ℕ := sSup {k : ℕ |\n      ∃ parts : Finset (Set (Fin n)), pairedCoalitionPartition parts ∧ parts.card = k}\n    let outside : Fin n → Fin n → Fin n → Fin n → Prop := fun a b c v =>\n      v ≠ a ∧ v ≠ b ∧ v ≠ c\n    let edgeAndIsolatedVertex : Prop :=\n      ∃ a b c : Fin n,\n        a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ G.Adj a b ∧ ¬ G.Adj a c ∧ ¬ G.Adj b c ∧\n        (∀ v, outside a b c v → G.Adj v c)\n    let pathOnThreeVertices : Prop :=\n      ∃ a b c : Fin n,\n        a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ G.Adj a b ∧ G.Adj b c ∧ ¬ G.Adj a c ∧\n        (∀ v, outside a b c v → G.Adj v a ∨ G.Adj v c) ∧\n        (∃ v, outside a b c v ∧ (¬ G.Adj v a ∨ ¬ G.Adj v c))\n    let bipartiteWithMissingEdges : Prop :=\n      ∃ (left : Set (Fin n)) (a₁ a₂ : Fin n),\n        let missing : Fin n → Fin n → Prop := fun u v =>\n          u ∈ left ∧ v ∉ left ∧ ¬ G.Adj u v\n        a₁ ∈ left ∧ a₂ ∈ left ∧ a₁ ≠ a₂ ∧\n        (∀ u v, G.Adj u v → (u ∈ left ↔ v ∉ left)) ∧\n        (∃ u, u ∈ left ∧ ∀ v, ¬ missing u v) ∧\n        (∃ v, v ∉ left ∧ ∀ u, ¬ missing u v) ∧\n        (∃ u v, missing u v) ∧\n        (∀ u v, missing u v → u = a₁ ∨ u = a₂) ∧\n        (∀ v, ¬ (missing a₁ v ∧ missing a₂ v)) ∧\n        ((∀ u, u ∈ left → u = a₁ ∨ u = a₂) ∨\n          (∃ v w, v ∉ left ∧ w ∉ left ∧ v ≠ w ∧\n            (∀ u, ¬ missing u v) ∧ (∀ u, ¬ missing u w)) ∨\n          (∃ u v, missing u v ∧ ∀ w, missing u w → w = v))\n    (pc + 2 = n) ↔\n      (n = 2 ∧ ∀ u v, ¬ G.Adj u v) ∨\n      (4 ≤ n ∧ (edgeAndIsolatedVertex ∨ pathOnThreeVertices ∨ bipartiteWithMissingEdges))\n",
+    "state": "preparing",
+    "target_digest": "39a2f44036daaa24275a3cdf9eec3d1a7503dc7a863a543315d611e05d2f89bf"
+  },
+  "target_id": "proposition"
+}

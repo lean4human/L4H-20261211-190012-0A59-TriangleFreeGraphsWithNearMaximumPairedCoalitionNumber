@@ -24,6 +24,30 @@
           "value": "对配对联盟数比顶点数恰少二的所有有限无三角形图给出结构刻画。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders zero and one cannot satisfy the exact additive equation. At order two exactly the edgeless graph qualifies. At order three a one-part coalition partition is impossible.",
+        "correspondence": {
+          "conclusion": "The exact numeric equality holds if and only if the graph is edgeless of order two or meets at least one of the three adjacency criteria at order at least four.",
+          "correspondence": "The left side is the class requested by the paper and both directions compare it with the explicit description in the frozen manuscript. A matching subgraph on the selected set realizes a perfect matching of its induced graph.",
+          "definitions": "Section One specifies the graph convention, triangle exclusion, paired domination, coalitions, coalition partitions, their maximum order and the zero convention.",
+          "hypotheses": "Finite simple undirected graphs are represented by simple graphs on the finite vertex type of the given order. The universal adjacency implication gives triangle exclusion.",
+          "reviewer": "site-review-pirkNtfzfGawFyKQhDct7AgSS4PHvnP9Nqj-9lo69Go",
+          "scope": "The question applies to all finite triangle-free graphs. The three structural alternatives specify the proposed answer, and the paper supplies the question and definitions.",
+          "source_statement": "Problem Three on page twenty of the fourth arXiv version asks to characterize all triangle-free graphs whose paired coalition number is exactly two less than their order."
+        },
+        "dependencies": "The target imports Mathlib and supplies the graph predicates, supremum definition and structural tests locally. The fixed perfect-binary-tree refutation addresses Conjecture One in Section Four.",
+        "domains": "Every natural order and every simple graph of that order are quantified. Finite relabelling preserves graph properties, and the partitions are finite sets of vertex subsets.",
+        "evidence": {
+          "audit_sha256": "e9011f180ec6bb8182b5ef8af5ee8dc550ace6c5dca7251fadb6d364ac304bf4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b989546cba9a6b303c082657ca20586c875f721dca8330dfad8065d0c958818d"
+        },
+        "nonvacuity": "The edgeless graph on two vertices, a four-vertex path, a five-vertex path and the complete bipartite graph on three vertices per side with two independent edges removed witness cases of the classification.",
+        "preparer": "site-publication-462ba4d730f9ea059895d0262e41ec18610e6822",
+        "reviewer": "site-review-pirkNtfzfGawFyKQhDct7AgSS4PHvnP9Nqj-9lo69Go",
+        "source_sha256": "f3248d66ebb368c945907a8a9d398cb318963071fe0f8477a5b58152d7704fdc",
+        "target_digest": "39a2f44036daaa24275a3cdf9eec3d1a7503dc7a863a543315d611e05d2f89bf"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Samadzadeh",
@@ -36,7 +60,7 @@
         "revision": "462ba4d730f9ea059895d0262e41ec18610e6822",
         "sha256": "f3248d66ebb368c945907a8a9d398cb318963071fe0f8477a5b58152d7704fdc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39a2f44036daaa24275a3cdf9eec3d1a7503dc7a863a543315d611e05d2f89bf"
     }
   }
